@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>🎹</text></svg>">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+    header {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+    }
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+    nav .links {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #555;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background 0.3s, color 0.3s;
+    }
+    nav a:hover, nav a.active {
+      background: #333;
+      color: #fff;
+    }
+    section {
+      display: none;
+      padding: 50px 40px;
+      min-height: 80vh;
+      background: #fff;
+      margin: 20px auto;
+      width: 80%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+     #coding {
+      padding: 20px 60px;  /* top/bottom 20px, left/right 60px */
+      margin: 10px auto;   /* less vertical spacing */
+    }
+    section.active {
+      display: block;
+    }
+    section h1 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .about-container {
+     display: flex;
+     align-items: center;
+     gap: 20px;
+     flex-wrap: wrap; /* makes it responsive */
+    }
+   .about-photo {
+      width: 180px;       /* adjust size */
+      height: 180px;
+      border-radius: 50%; /* makes it circular */
+      object-fit: cover;
+      display: block;     /* needed for margin auto to work */
+      margin: 0 auto 20px; /* centers the image and adds bottom spacing */
+      border: 3px solid #ddd; /* optional border */
+    }
+    .home-bg {
+      background:center/cover no-repeat;
+      height: 300px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .home-gif {
+      width: 100%;
+      max-height: 650px; /* limit the height */
+      object-fit: cover; /* keeps aspect ratio */
+      border-radius: 15px;
+      margin-bottom: 25px;
+      display: block;
+    }
+     .home-text {
+       font-weight: bold;       /* makes the text bold */
+       text-align: center;      /* centers the text */
+       font-size: 1.2rem;       /* optional: slightly larger text */
+       margin-top: 20px;        /* space below the GIF */
+       color: #333;             /* text color */
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .grid img, .grid video {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .blender-note {      
+      text-align: center;   
+      font-size: 1.2rem;    
+      color: #333;          
+      margin-top: 45px;     
+   }
+    .skills button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 220px;
+      border: none;
+      background: #eee;
+      color: #333;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.3s;
+    }
+    .skills button:hover {
+      background: #ddd;
+    }
+    .skill-text {
+      display: none;
+      margin: 8px 0 16px 10px;
+      padding: 10px;
+      background: #fafafa;
+      border-left: 3px solid #333;
+      border-radius: 8px;
+    }
+    form input, form textarea {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #333;
+    }
+    form button {
+      padding: 10px 20px;
+      border: none;
+      background: #333;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    form button:hover {
+      background: #555;
+    }
+    .piano-gif {
+     width: 100%;          /* spans the full width of the section */
+     max-height: 400px;    /* optional height limit */
+     object-fit: cover;    /* keeps aspect ratio */
+     border-radius: 12px;  /* rounded corners */
+     margin-top: 20px;     /* space above the GIF */
+     display: block;
+    }
+    footer {
+     background: #fff;
+     border-top: 1px solid #ddd;
+     text-align: center;
+     padding: 15px 0;
+     color: #555;
+     font-weight: bold;
+     position: relative; /* stays at the bottom of content */
+     margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">🎹 Portfolio</div>
+      <div class="links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#piano">About Piano</a>
+        <a href="#blender">About Blender</a>
+        <a href="#coding">About Coding</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section id="home" class="active">
+    <h1 style="text-align: center;">Welcome To My Portfolio</h1>
+    <img src="flower grey.gif" alt="Background GIF" class="home-gif">
+    <p class="home-text">Welcome to my portfolio! Explore the tabs above to learn more about me and my work.</p>
+  </section>
+
+  <section id="about">
+    <h1 style="text-align: center;">About Me</h1>
+    <img src="myphoto.jpg" alt="Krane Justin Ramirez" class="about-photo">
+    <p>Hello! My name is Krane Justin Ramirez. I’m passionate about music, 3D design, and creative projects that bring ideas to life. Over the years, I have dedicated myself to developing my skills in piano, exploring both classical and modern pieces, and finding joy in creating compositions that resonate with emotion. In addition to music, I have a strong interest in 3D modeling and animation, where I enjoy experimenting with Blender to bring imaginative concepts into digital reality. Beyond technical skills, I love solving problems creatively and continuously learning new tools and techniques to expand my abilities. I believe in combining creativity, discipline, and curiosity to make projects that are not only visually and audibly appealing but also meaningful and impactful. My goal is to continue growing as an artist and creator, contributing my skills to projects that inspire, entertain, and leave a lasting impression.</p>
+    <h2>Skills</h2>
+    <div class="skills">
+      <button onclick="toggleSkill('pianoSkill')">🎹 Piano</button>
+      <div id="pianoSkill" class="skill-text">I have practiced a wide range of piano pieces, from classical compositions to modern and contemporary works. I love exploring music that resonates emotionally with me, and I enjoy performing pieces that challenge my skills and allow me to express creativity. Over time, I have developed a sense of timing, dynamics, and musical interpretation that helps me connect with both the music and the audience.</div>
+
+      <button onclick="toggleSkill('blenderSkill')">🌀 Blender</button>
+      <div id="blenderSkill" class="skill-text">I have experience in 3D modeling, rendering, and animation projects using Blender. I enjoy bringing imaginative concepts to life digitally, experimenting with textures, lighting, and animation techniques. While I have explored this field for a short while, it has strengthened my understanding of design principles and spatial creativity, and I continue to learn and improve with every project</div>
+
+      <button onclick="toggleSkill('codingSkill')">💻 Coding</button>
+      <div id="codingSkill" class="skill-text">I have worked on web development and interactive projects, creating websites and applications that are both functional and visually appealing. I enjoy learning new programming languages and frameworks, solving problems creatively, and developing projects that combine design and technology. My coding experience has taught me patience, attention to detail, and the ability to turn ideas into practical solutions</div>
+    </div>
+  </section>
+
+  <section id="piano">
+    <h1>Piano Videos</h1>
+    <div class="grid">
+      <video controls src="piano 1.mp4"></video>
+      <video controls src="piano 2.mp4"></video>
+      <video controls src="piano 3.mp4"></video>
+    </div>
+  <img src="piano.gif" alt="Piano GIF" class="piano-gif">
+  </section>
+
+  <section id="blender">
+  <h1>Blender Projects</h1>
+  <div class="grid">
+    <video controls src="blender1.mp4"></video>
+    <video controls src="blender2.mp4"></video>
+  </div>
+  <p class="blender-note">These are a few of my personal Blender projects. I mostly do this as a hobby, just experimenting and seeing what I can create. I like playing around with modeling, lighting, and simple animations to bring ideas I imagine into something visual. I’m still learning and figuring things out as I go, but that’s part of the fun—trying new things, making mistakes, and seeing small improvements over time. Even if the projects aren’t perfect, I enjoy the process and the chance to explore my creativity in 3D.</p>
+</section>
+
+
+<section id="coding">
+  <h1 style="text-align: center;">About Coding</h1>
+  <p>
+   I have some experience with the basics of web development, including HTML, CSS, and JavaScript. While I am still learning, I enjoy creating simple, functional, and interactive websites that help me practice and improve my skills. I like experimenting with small projects and seeing how I can make them more efficient and user-friendly. I understand there is still a lot to learn, and I’m excited to keep exploring new techniques, tools, and best practices in coding so that I can gradually become more confident and capable in building websites and web applications.
+  </p>
+</section>
+
+  <section id="experience">
+    <h1>Experience</h1>
+    <ul>
+      <li>🎶 I enjoy playing the piano as a personal hobby, exploring both classical and modern pieces. While I don’t perform publicly, it has helped me develop patience, focus, and a deeper appreciation for music.</li>
+      <li>🖥️ I’ve experimented with creating 3D models and animations in Blender for fun and practice. These projects are mostly personal, but they’ve taught me a lot about design, creativity, and problem-solving.</li>
+      <li>🌐 I’ve spent time learning the basics of web development, working with HTML, CSS, and JavaScript. I enjoy building small, interactive projects as a way to practice and gradually improve my skills.</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h1>Contact</h1>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script>
+    // Tab navigation
+    const links = document.querySelectorAll("nav a");
+    const sections = document.querySelectorAll("section");
+
+    links.forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        links.forEach(l => l.classList.remove("active"));
+        sections.forEach(s => s.classList.remove("active"));
+        link.classList.add("active");
+        document.querySelector(link.getAttribute("href")).classList.add("active");
+      });
+    });
+
+    // Toggle skill text
+    function toggleSkill(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+  </script>
+
+<footer>
+  <p>@Krane Justin Ramirez Portfolio</p>
+</footer>
+
+</body>
+</html>
